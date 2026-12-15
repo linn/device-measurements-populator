@@ -20,6 +20,11 @@ LABEL org.label-schema.vendor="Linn Products Ltd." \
 
 RUN npm ci --omit=dev --quiet
 
+# npm is only a build tool here and its bundled tar carries advisories; nothing at runtime calls it, so it
+# is removed last, after every step that needs it. The image scan reads the final filesystem, so a later
+# layer is enough.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+
 # node directly, never `npm start`: npm runs the script under `sh -c`, which leaves node a grandchild
 # of PID 1. The signal npm forwards on shutdown stops at that shell, so the drain never runs and every
 # in-flight request is severed.
