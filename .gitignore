@@ -17,3 +17,6 @@ bower_components
 # Written by CI before the build; never committed
 awscli-bundle*
 .python-version
+
+# Written by the coverage run (scripts/test.sh)
+coverage/
